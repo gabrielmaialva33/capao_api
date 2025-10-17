@@ -23,11 +23,7 @@ defmodule CapaoApi.Game.Location do
     field :image_url, :string
     field :points_reward, :integer, default: 100
 
-    # PostGIS geometry field
-    field :geom, Geo.PostGIS.Geometry
-
     # AI-enhanced fields
-    field :ai_refined_coordinates, Geo.PostGIS.Geometry
     field :confidence_score, :decimal
     field :cultural_context, :string
     field :historical_facts, :map
@@ -79,7 +75,6 @@ defmodule CapaoApi.Game.Location do
   def ai_enhancement_changeset(location, attrs) do
     location
     |> cast(attrs, [
-      :ai_refined_coordinates,
       :confidence_score,
       :cultural_context,
       :historical_facts,

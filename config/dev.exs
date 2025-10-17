@@ -1,11 +1,11 @@
 import Config
 
 # Configure your database
-# Using existing TimescaleDB on VPS (162.12.204.30:5432)
+# Using localhost for development (change to VPS for production)
 config :capao_api, CapaoApi.Repo,
   username: System.get_env("DB_USERNAME") || "postgres",
   password: System.get_env("DB_PASSWORD") || "postgres",
-  hostname: System.get_env("DB_HOSTNAME") || "162.12.204.30",
+  hostname: System.get_env("DB_HOSTNAME") || "localhost",
   port: String.to_integer(System.get_env("DB_PORT") || "5432"),
   database: System.get_env("DB_NAME") || "capao_db",
   stacktrace: true,
