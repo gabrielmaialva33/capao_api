@@ -30,11 +30,21 @@ defmodule CapaoApiWeb.Router do
     # Auth
     post "/auth/logout", AuthController, :logout
 
-    # TODO: Add other protected endpoints here
-    # - Locations
-    # - Checkins
-    # - User profile
-    # - Leaderboard (may be public later)
+    # User Profile
+    get "/users/me", UserController, :me
+    put "/users/me", UserController, :update
+
+    # Locations
+    get "/locations", LocationController, :index
+    get "/locations/:id", LocationController, :show
+
+    # Checkins
+    get "/checkins", CheckinController, :index
+    post "/checkins", CheckinController, :create
+    get "/checkins/stats", CheckinController, :stats
+
+    # Leaderboard (public but requires auth)
+    get "/users/leaderboard", UserController, :leaderboard
   end
 
   # Enable LiveDashboard and Swoosh mailbox preview in development
