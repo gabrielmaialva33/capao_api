@@ -39,6 +39,16 @@ config :logger, :default_formatter,
 # Use Jason for JSON parsing in Phoenix
 config :phoenix, :json_library, Jason
 
+# Configure Guardian for JWT authentication
+config :capao_api, CapaoApi.Auth.Guardian,
+  issuer: "capao_api",
+  secret_key: System.get_env("GUARDIAN_SECRET_KEY") || "generate_with_mix_guardian_gen_secret",
+  ttl: {30, :days},
+  token_ttl: %{
+    "access" => {1, :day},
+    "refresh" => {30, :days}
+  }
+
 # Import environment specific config. This must remain at the bottom
 # of this file so it overrides the configuration defined above.
 import_config "#{config_env()}.exs"
