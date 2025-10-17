@@ -54,7 +54,7 @@ defmodule CapaoApi.Auth.Guardian do
   @doc """
   Refreshes an access token using a valid refresh token.
   """
-  def refresh(refresh_token) do
+  def refresh_access_token(refresh_token) do
     with {:ok, _old_stuff, {new_access_token, _new_claims}} <-
            exchange(refresh_token, "refresh", "access") do
       {:ok, new_access_token}

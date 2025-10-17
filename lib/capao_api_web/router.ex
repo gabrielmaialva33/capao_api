@@ -3,10 +3,38 @@ defmodule CapaoApiWeb.Router do
 
   pipeline :api do
     plug :accepts, ["json"]
+    plug CORSPlug, origin: ["http://localhost:5173", "http://localhost:4173"]
   end
 
+  pipeline :auth do
+    plug CapaoApiWeb.Auth.Pipeline
+  end
+
+  pipeline :ensure_auth do
+    plug Guardian.Plug.EnsureAuthenticated
+  end
+
+  # Public routes (no authentication required)
   scope "/api", CapaoApiWeb do
     pipe_through :api
+
+    # Authentication endpoints
+    post "/auth/login", AuthController, :login
+    post "/auth/refresh", AuthController, :refresh
+  end
+
+  # Protected routes (authentication required)
+  scope "/api", CapaoApiWeb do
+    pipe_through [:api, :auth, :ensure_auth]
+
+    # Auth
+    post "/auth/logout", AuthController, :logout
+
+    # TODO: Add other protected endpoints here
+    # - Locations
+    # - Checkins
+    # - User profile
+    # - Leaderboard (may be public later)
   end
 
   # Enable LiveDashboard and Swoosh mailbox preview in development
